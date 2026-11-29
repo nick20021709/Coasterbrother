@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coasterbrother® | Home</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+       margin: 0; background: #000; color: #fff;
+       font-family: Arial, sans-serif;
+    }
+    header {
+       position: absolute; inset: 0 0 auto;
+       padding: 24px; z-index: 2;
+    }
+    nav {
+       display: flex; justify-content: center;
+       flex-wrap: wrap; gap: 12px 24px;
+    }
+    a { color: #fff; text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    .home {
+       min-height: 100svh; display: grid;
+       place-content: center; justify-items: center;
+       text-align: center; padding: 120px 24px 90px;
+       position: relative; perspective: 1000px;
+    }
+    .logo {
+       width: min(340px, 75vw); height: auto;
+       animation: reveal 2.8s ease-out both;
+    }
+    .mark {
+       font-size: 13px; letter-spacing: 1px;
+       margin-top: 24px;
+       animation: fade 2s 1s both;
+    }
+    .scroll {
+       position: absolute; bottom: 24px; left: 50%;
+       transform: translateX(-50%); font-size: 30px;
+       animation: fade 2s 1.5s both;
+    }
+    @keyframes reveal {
+       from { opacity: 0; transform: rotateY(-35deg) scale(.92); }
+       to { opacity: 1; transform: rotateY(0) scale(1); }
+    }
+    @keyframes fade {
+       from { opacity: 0; } to { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+       html { scroll-behavior: auto; }
+       *, *::before, *::after { animation: none !important; }
+    }
+    #marke { padding: 80px 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Hauptnavigation">
+       <a href="#home">Home</a>
+       <a href="#marke">Die Marke</a>
+       <a href="#ueber-mich">Über mich</a>
+       <a href="#partner">Partner</a>
+       <a href="#projekte">Projekte</a>
+       <a href="#kooperationen">Kooperationen</a>
+    </nav>
+  </header>
+  <main>
+    <section class="home" id="home" aria-label="Startseite">
+       <img class="logo" src="logo.png"
+            alt="Coasterbrother® - Theme Parks &amp; Funfair">
+       <p class="mark">Geschützte Marke seit Januar 2025</p>
+       <a class="scroll" href="#marke"
+          aria-label="Weiter zur Marke">&#8595;</a>
+    </section>
+    <!-- Hier folgen die weiteren Website-Bereiche. -->
+    <section id="marke"><h2>Die Marke Coasterbrother®</h2></section>
+  </main>
+</body>
+</html>
