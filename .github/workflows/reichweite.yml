@@ -1,0 +1,69 @@
+name: Live-Reichweite aktualisieren
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-reach:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: YouTube-Zahlen abrufen
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import urllib.request
+          import urllib.parse
+          import urllib.error
+
+          params = urllib.parse.urlencode({
+              "part": "statistics",
+              "forHandle": "@Coasterbrother",
+              "key": os.environ["YOUTUBE_API_KEY"]
+          })
+
+          url = "https://www.googleapis.com/youtube/v3/channels?" + params
+
+          try:
+              with urllib.request.urlopen(url, timeout=30) as response:
+                  data = json.load(response)
+          except urllib.error.HTTPError as error:
+              raise SystemExit(f"YouTube API Fehler: {error.code}")
+          except Exception:
+              raise SystemExit("YouTube-Abfrage fehlgeschlagen")
+
+          if not data.get("items"):
+              raise SystemExit("YouTube-Kanal nicht gefunden")
+
+          stats = data["items"][0]["statistics"]
+
+          result = {
+              "youtube": {
+                  "followers": int(stats["subscriberCount"]),
+                  "views": int(stats["viewCount"])
+              }
+          }
+
+          with open("reichweite.json", "w") as file:
+              json.dump(result, file, indent=2)
+          PY
+
+      - name: Zahlen speichern
+        run: |
+          git config user.name "Coasterbrother Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add reichweite.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Live-Reichweite aktualisiert"
+            git push
+          fi
