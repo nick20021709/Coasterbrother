@@ -182,3 +182,61 @@ nav a {
         opacity: 1;
     }
 }
+/* 01 – ÜBER COASTERBROTHER */
+
+.about {
+    background: #000000;
+    color: #ffffff;
+    padding: 100px 30px;
+}
+
+.section-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.about h1 {
+    font-size: clamp(32px, 6vw, 64px);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    margin-bottom: 30px;
+}
+
+.about p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #bdbdbd;
+    margin-bottom: 22px;
+    max-width: 750px;
+}
+
+.about-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    margin: 45px 0;
+    filter: grayscale(100%);
+}
+
+.about h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 500;
+    letter-spacing: -0.5px;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 600px) {
+    .about {
+        padding: 70px 25px;
+    }
+
+    .about p {
+        font-size: 16px;
+    }
+
+    .about-image {
+        border-radius: 15px;
+        margin: 35px 0;
+    }
+}
