@@ -354,3 +354,16 @@ nav a {
 .reference-photos figcaption {
     color: #888888;
 }
+.reference-photos figure {
+    margin: 0 0 40px 0;
+}
+
+.reference-photos img {
+    display: block;
+    border-radius: 16px;
+}
+
+.reference-photos figcaption {
+    color: #888888 !important;
+    padding-top: 12px;
+}
