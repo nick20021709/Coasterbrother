@@ -351,3 +351,6 @@ nav a {
 .reference-photos img {
     border-radius: 16px;
 }
+.reference-photos figcaption {
+    color: #888888;
+}
