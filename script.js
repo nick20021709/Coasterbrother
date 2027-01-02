@@ -105,3 +105,39 @@ if (document.readyState === "loading") {
 } else {
     loadReach();
 }
+/* YouTube-Videoproduktionen */
+
+document.querySelectorAll(".video-preview").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const consent = window.confirm(
+            "Beim Abspielen dieses Videos wird eine Verbindung " +
+            "zu YouTube hergestellt. Dabei können personenbezogene " +
+            "Daten an Google übermittelt werden. Möchtest du " +
+            "das Video laden?"
+        );
+
+        if (!consent) return;
+
+        const videoId = button.dataset.video;
+
+        const iframe = document.createElement("iframe");
+
+        iframe.src =
+            "https://www.youtube-nocookie.com/embed/" +
+            videoId + "?autoplay=1&playsinline=1";
+
+        iframe.title = button.getAttribute("aria-label");
+
+        iframe.allow =
+            "accelerometer; autoplay; clipboard-write; " +
+            "encrypted-media; gyroscope; picture-in-picture; web-share";
+
+        iframe.allowFullscreen = true;
+
+        button.replaceWith(iframe);
+
+    });
+
+});
