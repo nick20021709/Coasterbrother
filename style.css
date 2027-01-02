@@ -359,11 +359,26 @@ nav a {
 }
 
 .reference-photos img {
+    display: bloc.reference-photos {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.reference-photos figure {
+    width: 100%;
+    margin: 0 auto 40px;
+}
+
+.reference-photos img {
     display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
     border-radius: 16px;
 }
 
 .reference-photos figcaption {
     color: #888888 !important;
     padding-top: 12px;
+    text-align: center;
 }
