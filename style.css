@@ -348,23 +348,13 @@ nav a {
 #datenschutz:target {
     display: block;
 }
-.reference-photos img {
-    border-radius: 16px;
-}
-.reference-photos figcaption {
-    color: #888888;
-}
-.reference-photos figure {
-    margin: 0 0 40px 0;
-}
-
-.reference-photos img {
-    display: bloc.reference-photos {
+.reference-photos {
     width: 100%;
     box-sizing: border-box;
 }
 
 .reference-photos figure {
+    position: relative;
     width: 100%;
     margin: 0 auto 40px;
 }
@@ -375,10 +365,25 @@ nav a {
     height: auto;
     margin: 0 auto;
     border-radius: 16px;
+    border: 1px solid #ffffff;
+    padding: 6px;
+    background-color: #000000;
+    box-sizing: border-box;
 }
 
 .reference-photos figcaption {
-    color: #888888 !important;
-    padding-top: 12px;
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    max-width: calc(100% - 44px);
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.75);
+    color: #ffffff !important;
+    border: 1px solid #ffffff;
+    border-radius: 30px;
+    padding: 8px 14px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     text-align: center;
 }
