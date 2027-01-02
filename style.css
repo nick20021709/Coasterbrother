@@ -334,3 +334,14 @@ nav a {
 .contact-item a:hover {
     opacity: 0.6;
 }
+/* RECHTLICHE BEREICHE */
+
+#impressum,
+#datenschutz {
+    display: none;
+}
+
+#impressum:target,
+#datenschutz:target {
+    display: block;
+}
